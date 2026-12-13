@@ -1,0 +1,54 @@
+{
+	"name": "blablalink-api",
+	"version": "1.0.0",
+	"description": "Typed TypeScript/Node.js SDK for Goddess of Victory: NIKKE BlaBlaLink API — search users & unions, fetch rosters, character builds, Overload gear, Union Raid stats, and redeem CDKs.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"LICENSE"
+	],
+	"scripts": {
+		"build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc",
+		"typecheck": "tsc --noEmit",
+		"test": "node --test tests/*.test.mjs",
+		"prepublishOnly": "pnpm build && pnpm test"
+	},
+	"keywords": [
+		"nikke",
+		"blablalink",
+		"blablalink-api",
+		"goddess-of-victory-nikke",
+		"nikke-api",
+		"sdk",
+		"typescript"
+	],
+	"author": "Wolfkid200444",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Wolfkid200444/blablalink-api.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Wolfkid200444/blablalink-api/issues"
+	},
+	"homepage": "https://github.com/Wolfkid200444/blablalink-api#readme",
+	"engines": {
+		"node": ">=20"
+	},
+	"dependencies": {
+		"zod": "^4.3.6"
+	},
+	"devDependencies": {
+		"@types/node": "^22.0.0",
+		"typescript": "^5.9.3"
+	}
+}
